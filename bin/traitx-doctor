@@ -1,0 +1,51 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Integration self-check.
+ *
+ *   TRAITX_BASE_URL=https://traitx.allytech.sa \
+ *   TRAITX_PRIVATE_KEY=trx_pvk_... \
+ *   TRAITX_APPLICATION_ID=ccf2d2a0-... \
+ *   php bin/traitx-doctor [collector-request-id]
+ *
+ * Pass a real requestId from your browser collector to also verify that the key is
+ * accepted, that IP enrichment is attached and that the policy chain returns an action.
+ * See SPEC.md §13.
+ */
+
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../autoload.php'] as $candidate) {
+    if (is_file($candidate)) {
+        require $candidate;
+        break;
+    }
+}
+
+use TraitX\Config;
+use TraitX\ConfigurationException;
+use TraitX\TraitXClient;
+
+try {
+    $client = new TraitXClient(Config::fromEnvironment());
+} catch (ConfigurationException $error) {
+    fwrite(STDERR, $error->getMessage() . "\n");
+    exit(2);
+}
+
+$probe = $argv[1] ?? null;
+$report = $client->doctor($probe);
+
+foreach ($report['findings'] as $finding) {
+    printf(
+        "%s  %-32s %s\n",
+        $finding['ok'] ? 'ok  ' : 'FAIL',
+        $finding['check'],
+        $finding['detail']
+    );
+}
+
+echo "\n";
+echo $report['ok'] ? "All checks passed.\n" : "Some checks failed — see above.\n";
+exit($report['ok'] ? 0 : 1);

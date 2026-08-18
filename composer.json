@@ -1,0 +1,50 @@
+{
+  "name": "allytech/traitx-sdk",
+  "description": "TraitX decision SDK — evaluate risk events against your policy chain and get allow / challenge / deny.",
+  "type": "library",
+  "license": "proprietary",
+  "keywords": [
+    "traitx",
+    "fraud",
+    "risk",
+    "device-fingerprint",
+    "policy",
+    "fraud-prevention"
+  ],
+  "authors": [
+    {
+      "name": "TraitX",
+      "email": "traitx@allytech.sa"
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "ext-json": "*"
+  },
+  "suggest": {
+    "ext-curl": "Used when available; the SDK falls back to the HTTP stream wrapper without it."
+  },
+  "autoload": {
+    "psr-4": {
+      "TraitX\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "TraitX\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/conformance.php",
+    "lint": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l"
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "homepage": "https://github.com/traitx-allytech/traitx-sdk-php",
+  "support": {
+    "issues": "https://github.com/traitx-allytech/traitx-sdk-php/issues",
+    "source": "https://github.com/traitx-allytech/traitx-sdk-php"
+  }
+}
